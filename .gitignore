@@ -48,3 +48,5 @@ assistants/
 
 # jsonl assistant files
 *.jsonl
+# CodeGraph local index (machine-local, do not commit)
+.codegraph/
