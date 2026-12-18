@@ -1,7 +1,6 @@
 # Rust specific ignores
 /target/
 **/*.rs.bk
-Cargo.lock
 
 # IDE and editor files
 .vscode/
@@ -48,3 +47,5 @@ assistants/
 
 # jsonl assistant files
 *.jsonl
+# CodeGraph local index (machine-local, do not commit)
+.codegraph/

@@ -23,11 +23,11 @@ FROM chef AS builder
 # Reuse the dependency recipe from the planner stage.
 COPY --from=planner /app/recipe.json /app/recipe.json
 # Build dependencies based on the recipe (cached across rebuilds).
-RUN cargo chef cook --release --target x86_64-unknown-linux-musl --recipe-path recipe.json
+RUN cargo chef cook --release --locked --target x86_64-unknown-linux-musl --recipe-path recipe.json
 # Copy the full app source (filtered by .dockerignore).
 COPY . .
 # Produce the release binary for the musl target.
-RUN cargo build --release --target x86_64-unknown-linux-musl --bin cinelink_server
+RUN cargo build --release --locked --target x86_64-unknown-linux-musl --bin cinelink_server
 
 # Step 4: Runtime stage (distroless)
 # - Copies the static binary + CA bundle into a minimal runtime image
