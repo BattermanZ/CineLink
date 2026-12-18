@@ -1,7 +1,8 @@
 services:
   cinelink:
     container_name: cinelink
-    image: 192.168.31.233:5000/cinelink:v4.0.0
+    # Set APP_IMAGE to the image you built, e.g. cinelink:latest
+    image: ${APP_IMAGE:?set APP_IMAGE to the image to run}
     restart: unless-stopped
     user: "1000:1000"
     env_file:
